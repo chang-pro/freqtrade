@@ -21,8 +21,10 @@ For the data to be able to be stored within the database, freqtrade must seriali
 Freqtrade will attempt to reverse this action on retrieval, so from a strategy perspective, this should not be relevant.
 
 ```python
-from freqtrade.persistence import Trade
-from datetime import timedelta
+from datetime import datetime, timedelta
+
+from freqtrade.persistence import Order, Trade
+from freqtrade.strategy import IStrategy
 
 class AwesomeStrategy(IStrategy):
 
@@ -71,14 +73,14 @@ class AwesomeStrategy(IStrategy):
         trade_entry_type = trade.get_custom_data(key='entry_type')
         if entry_adjustment_count is None:
             if current_profit > 0.01 and (current_time - timedelta(minutes=100) > trade.open_date_utc):
-                return True, 'exit_1'
-        else
-            if entry_adjustment_count > 0 and if current_profit > 0.05:
-                return True, 'exit_2'
+                return 'exit_1'
+        else:
+            if entry_adjustment_count > 0 and current_profit > 0.05:
+                return 'exit_2'
             if trade_entry_type == 'breakout' and current_profit > 0.1:
-                return True, 'exit_3
+                return 'exit_3'
 
-        return False, None
+        return None
 ```
 
 The above is a simple example - there are simpler ways to retrieve trade data like entry-adjustments.
